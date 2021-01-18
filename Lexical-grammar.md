@@ -7,20 +7,23 @@ Each translation unit is converted to UTF-8 before any processing and is padded 
 # Lexical analysis
 Since Mustang doesn't include any preprocessing mechanism, the source code is analyzed including the code sections which are not meant to be compiled due to conditional ccompilation instructions.
 
-```
+```antlr
 source_code
   : lexical_entity*
   ;
+
 lexical_entity
   : whitespace
   | comment
   | token
+
 whitespace
   : U+0009
   | U+000B
   | U+000C
   | UnicodeClass Zs
   | newline
+
 newline
   : U+000D
   | U+000A
